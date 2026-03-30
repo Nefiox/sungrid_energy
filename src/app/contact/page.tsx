@@ -5,7 +5,7 @@ export default function ContactPage() {
     <div className="w-full bg-background min-h-screen pt-32 pb-24">
       <div className="max-w-7xl mx-auto px-6 md:px-12">
         <div className="mb-20">
-          <h1 className="font-heading font-extrabold text-5xl md:text-7xl text-primary tracking-tighter mb-6">
+          <h1 className="font-heading font-extrabold text-4xl sm:text-5xl md:text-7xl text-primary tracking-tighter mb-6">
             Engage with <span className="text-secondary">Engineering.</span>
           </h1>
           <p className="text-body text-xl max-w-3xl leading-relaxed">

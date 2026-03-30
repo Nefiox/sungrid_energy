@@ -42,7 +42,7 @@ export default function Navbar() {
         </Link>
 
         {/* Desktop Menu */}
-        <div className="hidden md:flex gap-8 items-center">
+        <div className="hidden lg:flex gap-4 lg:gap-8 items-center">
           {navLinks.map((link) => (
             <Link
               key={link.name}
@@ -56,7 +56,7 @@ export default function Navbar() {
           ))}
           <Link
             href="/contact"
-            className="ml-4 px-8 py-3 bg-primary text-white text-sm font-medium tracking-wide hover:bg-secondary transition-colors"
+            className="ml-2 lg:ml-4 px-4 lg:px-8 py-2.5 lg:py-3 bg-primary text-white text-xs lg:text-sm font-medium tracking-wide hover:bg-secondary transition-colors whitespace-nowrap text-center"
           >
             Partner With Us
           </Link>
@@ -64,7 +64,8 @@ export default function Navbar() {
 
         {/* Mobile Menu Toggle */}
         <button
-          className="md:hidden text-primary text-2xl"
+          aria-label="Toggle menu"
+          className="lg:hidden text-primary text-2xl"
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
         >
           {isMobileMenuOpen ? <FaTimes /> : <FaBars />}
@@ -73,7 +74,7 @@ export default function Navbar() {
 
       {/* Mobile Menu */}
       {isMobileMenuOpen && (
-        <div className="absolute top-full left-0 w-full bg-white shadow-xl py-6 px-6 md:hidden flex flex-col gap-6">
+        <div className="absolute top-full left-0 w-full bg-white shadow-xl py-6 px-6 lg:hidden flex flex-col gap-6 border-t border-accent/10 max-h-[85vh] overflow-y-auto">
           {navLinks.map((link) => (
             <Link
               key={link.name}

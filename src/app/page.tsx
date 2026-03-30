@@ -4,7 +4,7 @@ import CoreSectors from "@/components/sections/CoreSectors";
 
 export default function Home() {
   return (
-    <div className="flex flex-col w-full overflow-hidden">
+    <div className="flex flex-col w-full overflow-x-hidden">
       <Hero />
       <ImpactStats />
       <CoreSectors />

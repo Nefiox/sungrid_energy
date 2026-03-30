@@ -5,7 +5,7 @@ export default function ESGPage() {
     <div className="w-full bg-surface min-h-screen pt-32 pb-24">
       <div className="max-w-7xl mx-auto px-6 md:px-12">
         <div className="mb-20 text-center max-w-4xl mx-auto">
-          <h1 className="font-heading font-extrabold text-5xl md:text-7xl text-primary tracking-tighter mb-6">
+          <h1 className="font-heading font-extrabold text-4xl sm:text-5xl md:text-7xl text-primary tracking-tighter mb-6">
             Core <span className="text-secondary">Sustainability.</span>
           </h1>
           <p className="text-body text-xl leading-relaxed">
@@ -13,7 +13,7 @@ export default function ESGPage() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12 mb-32">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12 mb-32">
           {[
             {
               icon: FaLeaf,
@@ -31,10 +31,12 @@ export default function ESGPage() {
               desc: "Radical transparency. All our operations conform to ISO 37001 anti-bribery standards, and we publish audited ESG reports annually.",
             }
           ].map((item, i) => (
-            <div key={i} className="bg-white p-10 border border-accent/20 hover:border-secondary transition-colors text-center md:text-left">
-              <item.icon className="mx-auto md:mx-0 text-5xl text-secondary mb-6" />
-              <h3 className="font-heading font-bold text-2xl text-primary mb-4">{item.title}</h3>
-              <p className="text-body leading-relaxed">{item.desc}</p>
+            <div key={i} className="bg-surface border border-accent/20 p-8 md:p-10 lg:p-14 group hover:border-secondary transition-colors duration-500 text-center md:text-left">
+              <div className="w-16 h-16 bg-white flex items-center justify-center border border-accent/20 mb-8 group-hover:bg-secondary transition-colors duration-500 mx-auto md:mx-0">
+                <item.icon className="text-2xl text-primary group-hover:text-white transition-colors" />
+              </div>
+              <h3 className="font-heading font-bold text-2xl text-primary mb-4 tracking-tight break-words hyphens-auto">{item.title}</h3>
+              <p className="text-body leading-relaxed text-lg">{item.desc}</p>
             </div>
           ))}
         </div>
@@ -50,7 +52,7 @@ export default function ESGPage() {
             </button>
           </div>
           <div className="md:w-1/2 w-full h-80 bg-white/10 flex items-center justify-center border border-white/20">
-             <span className="text-accent font-heading font-bold tracking-widest uppercase">Report Cover Document</span>
+            <span className="text-accent font-heading font-bold tracking-widest uppercase">Report Cover Document</span>
           </div>
         </div>
       </div>

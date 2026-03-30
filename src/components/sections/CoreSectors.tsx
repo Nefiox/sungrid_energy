@@ -45,11 +45,11 @@ export default function CoreSectors() {
   }, { scope: compRef });
 
   return (
-    <section ref={compRef} className="bg-background py-32">
+    <section ref={compRef} className="bg-background py-20 lg:py-32">
       <div className="max-w-7xl mx-auto px-6 md:px-12">
-        <div className="mb-20 grid grid-cols-1 lg:grid-cols-2 gap-8 items-end">
+        <div className="mb-12 lg:mb-20 grid grid-cols-1 lg:grid-cols-2 gap-8 items-end">
           <div>
-            <h2 className="font-heading font-extrabold text-4xl md:text-5xl text-primary tracking-tight mb-6">
+            <h2 className="font-heading font-extrabold text-3xl sm:text-4xl md:text-5xl text-primary tracking-tight mb-6">
               Engineering <span className="text-secondary">Excellence</span> across core verticals.
             </h2>
           </div>

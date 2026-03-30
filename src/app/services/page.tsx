@@ -58,7 +58,7 @@ export default function ServicesPage() {
     <div ref={compRef} className="pt-32 pb-24 w-full bg-background min-h-screen">
       <div className="max-w-7xl mx-auto px-6 md:px-12">
         <div className="service-header max-w-3xl mb-24">
-          <h1 className="font-heading font-extrabold text-5xl md:text-7xl text-primary tracking-tighter mb-8">
+          <h1 className="font-heading font-extrabold text-4xl sm:text-5xl md:text-7xl text-primary tracking-tighter mb-8">
             Our <span className="text-secondary">Expertise.</span>
           </h1>
           <p className="text-body text-xl leading-relaxed">
@@ -68,8 +68,8 @@ export default function ServicesPage() {
 
         <div className="services-container space-y-12">
           {specializedServices.map((service) => (
-            <div 
-              key={service.id} 
+            <div
+              key={service.id}
               id={service.id}
               className="service-block bg-surface border border-accent/20 p-10 md:p-16 flex flex-col lg:flex-row gap-12 group hover:border-secondary transition-colors duration-500"
             >
@@ -77,9 +77,9 @@ export default function ServicesPage() {
                 <div className="w-16 h-16 bg-white flex items-center justify-center border border-accent/20 mb-8 group-hover:bg-secondary group-hover:border-secondary transition-colors duration-500">
                   <service.icon className="text-2xl text-primary group-hover:text-white transition-colors" />
                 </div>
-                <h2 className="font-heading font-bold text-3xl text-primary tracking-tight">{service.title}</h2>
+                <h2 className="font-heading font-bold text-2xl md:text-3xl text-primary tracking-tight">{service.title}</h2>
               </div>
-              
+
               <div className="lg:w-2/3 flex flex-col justify-center">
                 <p className="text-body text-lg leading-relaxed mb-10">
                   {service.desc}

@@ -132,7 +132,7 @@ export default function ProjectsPage() {
     <div ref={compRef} className="pt-32 pb-24 w-full bg-surface min-h-screen relative">
       <div className="max-w-7xl mx-auto px-6 md:px-12">
         <div className="mb-16">
-          <h1 className="gallery-title font-heading font-extrabold text-5xl md:text-7xl text-primary tracking-tighter mb-6">
+          <h1 className="gallery-title font-heading font-extrabold text-4xl sm:text-5xl md:text-7xl text-primary tracking-tighter mb-6">
             Global <span className="text-secondary">Portfolio.</span>
           </h1>
           <p className="text-body text-xl max-w-3xl leading-relaxed">
@@ -140,7 +140,7 @@ export default function ProjectsPage() {
           </p>
         </div>
 
-        <div className="flex gap-4 mb-12 border-b border-accent/30 pb-4 overflow-x-auto">
+        <div className="flex gap-4 mb-12 border-b border-accent/30 pb-4 overflow-x-auto scrollbar-hide">
           {["all", "solar", "wind", "bess"].map((f) => (
             <button
               key={f}
@@ -156,13 +156,13 @@ export default function ProjectsPage() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {filteredProjects.map((project) => (
-            <div key={project.id} className="group bg-white border border-accent/20 overflow-hidden hover:border-secondary transition-all duration-300">
+            <div key={project.id} className="group bg-white border border-accent/20 overflow-hidden hover:border-secondary transition-all duration-300 flex flex-col h-full">
               <div 
-                className="w-full h-72 bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
+                className="w-full h-72 shrink-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
                 style={{ backgroundImage: `url('${project.img}')` }}
               >
               </div>
-              <div className="p-8 relative z-10 bg-white">
+              <div className="p-8 relative z-10 bg-white flex flex-col flex-grow">
                 <div className="flex flex-col sm:flex-row justify-between items-start mb-6 gap-4">
                   <h3 className="font-heading font-bold text-2xl text-primary">{project.title}</h3>
                   <span className="px-3 py-1 bg-surface text-secondary text-xs font-bold tracking-widest uppercase border border-accent/20">
@@ -187,7 +187,7 @@ export default function ProjectsPage() {
 
                 <button 
                   onClick={() => setSelectedProject(project)}
-                  className="text-primary text-sm font-bold tracking-widest uppercase group-hover:text-secondary transition-colors underline-offset-4 hover:underline"
+                  className="text-primary text-sm font-bold tracking-widest uppercase group-hover:text-secondary transition-colors underline-offset-4 hover:underline mt-auto self-start"
                 >
                   View Case Study
                 </button>
@@ -205,7 +205,7 @@ export default function ProjectsPage() {
             onClick={() => setSelectedProject(null)}
           ></div>
           
-          <div className="relative bg-white w-full max-w-5xl max-h-full overflow-y-auto border border-accent/30 shadow-2xl animate-in slide-in-from-bottom-8 duration-500">
+          <div className="relative bg-white w-full max-w-5xl max-h-[85vh] md:max-h-[90vh] overflow-y-auto border border-accent/30 shadow-2xl animate-in slide-in-from-bottom-8 duration-500 scrollbar-hide">
             {/* Close Button */}
             <button 
               onClick={() => setSelectedProject(null)}
@@ -224,7 +224,7 @@ export default function ProjectsPage() {
                 <span className="px-3 py-1 bg-secondary/80 text-white text-xs font-bold tracking-widest uppercase border border-white/20 mb-4 inline-block">
                   {selectedProject.category} Case Study
                 </span>
-                <h2 className="font-heading font-extrabold text-3xl md:text-5xl tracking-tight">{selectedProject.title}</h2>
+                <h2 className="font-heading font-extrabold text-3xl sm:text-4xl md:text-5xl tracking-tight">{selectedProject.title}</h2>
               </div>
             </div>
 

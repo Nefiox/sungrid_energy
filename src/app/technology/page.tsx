@@ -67,10 +67,10 @@ export default function TechnologyPage() {
   return (
     <div ref={compRef} className="w-full bg-background min-h-screen pt-32 pb-24">
       <div className="max-w-7xl mx-auto px-6 md:px-12">
-        
+
         {/* Header */}
         <div className="tech-header mb-24 max-w-4xl">
-          <h1 className="font-heading font-extrabold text-5xl md:text-7xl text-primary tracking-tighter mb-8">
+          <h1 className="font-heading font-extrabold text-4xl sm:text-5xl md:text-7xl text-primary tracking-tighter mb-8">
             Driven by <span className="text-secondary">Data.</span>
           </h1>
           <p className="text-body text-xl leading-relaxed">
@@ -81,11 +81,11 @@ export default function TechnologyPage() {
         {/* Core Technology Grid */}
         <div className="tech-grid grid grid-cols-1 md:grid-cols-2 gap-8 mb-32">
           {technologies.map((tech, i) => (
-            <div key={i} className="tech-card bg-surface border border-accent/20 p-10 md:p-14 group hover:border-secondary transition-colors duration-500">
+            <div key={i} className="tech-card bg-surface border border-accent/20 p-8 md:p-10 lg:p-14 group hover:border-secondary transition-colors duration-500">
               <div className="w-16 h-16 bg-white flex items-center justify-center border border-accent/20 mb-8 group-hover:bg-secondary transition-colors duration-500">
                 <tech.icon className="text-2xl text-primary group-hover:text-white transition-colors" />
               </div>
-              <h3 className="font-heading font-bold text-2xl text-primary mb-4 tracking-tight">
+              <h3 className="font-heading font-bold text-2xl text-primary mb-4 tracking-tight break-words hyphens-auto">
                 {tech.title}
               </h3>
               <p className="text-body leading-relaxed text-lg">
@@ -100,7 +100,7 @@ export default function TechnologyPage() {
           <div className="flex flex-col lg:flex-row">
             <div className="lg:w-1/2 p-12 md:p-20 relative z-10">
               <span className="text-secondary font-bold tracking-widest uppercase text-sm mb-4 block">Field Operations</span>
-              <h2 className="font-heading font-extrabold text-4xl md:text-5xl mb-6">Aerial Thermography</h2>
+              <h2 className="font-heading font-extrabold text-3xl sm:text-4xl md:text-5xl mb-6">Aerial Thermography</h2>
               <p className="text-accent text-lg leading-relaxed mb-8">
                 We utilize autonomous UAV fleets equipped with radiometric thermal sensors to inspect GW-scale solar parks in days rather than months. Computer vision identifies micro-cracks, string unbalances, and hot spots automatically.
               </p>
@@ -114,7 +114,7 @@ export default function TechnologyPage() {
               </ul>
             </div>
             <div className="lg:w-1/2 min-h-[400px] lg:min-h-full relative overflow-hidden">
-              <div 
+              <div
                 className="absolute inset-0 bg-cover bg-center transition-transform duration-[10s] group-hover:scale-110"
                 style={{ backgroundImage: "url('https://images.unsplash.com/photo-1579820010410-c10411aaaa88?q=80&w=1200&auto=format&fit=crop')" }}
               >
