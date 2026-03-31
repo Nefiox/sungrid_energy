@@ -70,7 +70,7 @@ const projects: Project[] = [
     capacity: "850 MWh",
     location: "Nevada, USA",
     co2: "Peak Load Shaving",
-    img: "https://images.unsplash.com/photo-1620815250462-8e1008cb9013?q=80&w=800&auto=format&fit=crop",
+    img: "https://images.unsplash.com/photo-1558054665-fbe00cd7d920?q=80&w=800&auto=format&fit=crop",
     caseStudy: {
       client: "Western Independent System Operator",
       duration: "12 Months",
@@ -145,9 +145,8 @@ export default function ProjectsPage() {
             <button
               key={f}
               onClick={() => setFilter(f)}
-              className={`px-6 py-2 text-sm font-bold tracking-widest uppercase transition-colors whitespace-nowrap ${
-                filter === f ? "text-secondary border-b-2 border-secondary" : "text-body hover:text-primary"
-              }`}
+              className={`px-6 py-2 text-sm font-bold tracking-widest uppercase transition-colors whitespace-nowrap ${filter === f ? "text-secondary border-b-2 border-secondary" : "text-body hover:text-primary"
+                }`}
             >
               {f === "all" ? "All Projects" : f === "bess" ? "Energy Storage" : `${f} Energy`}
             </button>
@@ -157,7 +156,7 @@ export default function ProjectsPage() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {filteredProjects.map((project) => (
             <div key={project.id} className="group bg-white border border-accent/20 overflow-hidden hover:border-secondary transition-all duration-300 flex flex-col h-full">
-              <div 
+              <div
                 className="w-full h-72 shrink-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
                 style={{ backgroundImage: `url('${project.img}')` }}
               >
@@ -165,32 +164,34 @@ export default function ProjectsPage() {
               <div className="p-8 relative z-10 bg-white flex flex-col flex-grow">
                 <div className="flex flex-col sm:flex-row justify-between items-start mb-6 gap-4">
                   <h3 className="font-heading font-bold text-2xl text-primary">{project.title}</h3>
-                  <span className="px-3 py-1 bg-surface text-secondary text-xs font-bold tracking-widest uppercase border border-accent/20">
+                  <span className="px-3 py-1 bg-surface text-secondary text-xs font-bold tracking-widest uppercase border border-accent/20 shrink-0">
                     {project.category}
                   </span>
                 </div>
-                
-                <div className="grid grid-cols-2 gap-4 mb-8">
-                  <div className="flex flex-col gap-1">
-                    <span className="text-accent text-xs uppercase tracking-widest font-semibold flex items-center gap-1"><FaBolt /> Capacity</span>
-                    <span className="text-primary font-bold text-lg">{project.capacity}</span>
-                  </div>
-                  <div className="flex flex-col gap-1">
-                    <span className="text-accent text-xs uppercase tracking-widest font-semibold flex items-center gap-1"><FaLeaf /> Impact</span>
-                    <span className="text-primary font-bold text-lg">{project.co2}</span>
-                  </div>
-                  <div className="flex flex-col gap-1 col-span-2 mt-2">
-                    <span className="text-accent text-xs uppercase tracking-widest font-semibold flex items-center gap-1"><FaMapMarkerAlt /> Location</span>
-                    <span className="text-body font-medium">{project.location}</span>
-                  </div>
-                </div>
 
-                <button 
-                  onClick={() => setSelectedProject(project)}
-                  className="text-primary text-sm font-bold tracking-widest uppercase group-hover:text-secondary transition-colors underline-offset-4 hover:underline mt-auto self-start"
-                >
-                  View Case Study
-                </button>
+                <div className="mt-auto w-full">
+                  <div className="grid grid-cols-2 gap-4 mb-8">
+                    <div className="flex flex-col gap-1">
+                      <span className="text-accent text-xs uppercase tracking-widest font-semibold flex items-center gap-1"><FaBolt /> Capacity</span>
+                      <span className="text-primary font-bold text-lg">{project.capacity}</span>
+                    </div>
+                    <div className="flex flex-col gap-1">
+                      <span className="text-accent text-xs uppercase tracking-widest font-semibold flex items-center gap-1"><FaLeaf /> Impact</span>
+                      <span className="text-primary font-bold text-lg">{project.co2}</span>
+                    </div>
+                    <div className="flex flex-col gap-1 col-span-2 mt-2">
+                      <span className="text-accent text-xs uppercase tracking-widest font-semibold flex items-center gap-1"><FaMapMarkerAlt /> Location</span>
+                      <span className="text-body font-medium">{project.location}</span>
+                    </div>
+                  </div>
+
+                  <button
+                    onClick={() => setSelectedProject(project)}
+                    className="hover:cursor-pointer text-primary text-sm font-bold tracking-widest uppercase group-hover:text-secondary transition-colors underline-offset-4 hover:underline self-start"
+                  >
+                    View Case Study
+                  </button>
+                </div>
               </div>
             </div>
           ))}
@@ -200,14 +201,14 @@ export default function ProjectsPage() {
       {/* Corporate Modal Overlay */}
       {selectedProject && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 md:p-12 animate-in fade-in duration-300">
-          <div 
-            className="absolute inset-0 bg-primary/70 backdrop-blur-sm" 
+          <div
+            className="absolute inset-0 bg-primary/70 backdrop-blur-sm"
             onClick={() => setSelectedProject(null)}
           ></div>
-          
+
           <div className="relative bg-white w-full max-w-5xl max-h-[85vh] md:max-h-[90vh] overflow-y-auto border border-accent/30 shadow-2xl animate-in slide-in-from-bottom-8 duration-500 scrollbar-hide">
             {/* Close Button */}
-            <button 
+            <button
               onClick={() => setSelectedProject(null)}
               className="absolute top-6 right-6 w-10 h-10 bg-surface flex items-center justify-center text-primary hover:bg-secondary hover:text-white transition-colors z-20 border border-accent/20"
             >
@@ -215,7 +216,7 @@ export default function ProjectsPage() {
             </button>
 
             {/* Modal Header Cover */}
-            <div 
+            <div
               className="w-full h-64 md:h-80 bg-cover bg-center relative"
               style={{ backgroundImage: `url('${selectedProject.img}')` }}
             >
@@ -230,24 +231,24 @@ export default function ProjectsPage() {
 
             {/* Modal Content */}
             <div className="p-8 md:p-12 font-sans text-body">
-              
+
               <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12 border-b border-accent/20 pb-12">
-                 <div>
-                    <span className="text-accent text-xs uppercase tracking-widest font-bold block mb-2"><FaIndustry className="inline mr-2"/>Client</span>
-                    <span className="text-primary font-bold">{selectedProject.caseStudy.client}</span>
-                 </div>
-                 <div>
-                    <span className="text-accent text-xs uppercase tracking-widest font-bold block mb-2"><FaBolt className="inline mr-2"/>Scale</span>
-                    <span className="text-primary font-bold">{selectedProject.capacity}</span>
-                 </div>
-                 <div>
-                    <span className="text-accent text-xs uppercase tracking-widest font-bold block mb-2"><FaMapMarkerAlt className="inline mr-2"/>Region</span>
-                    <span className="text-primary font-bold">{selectedProject.location}</span>
-                 </div>
-                 <div>
-                    <span className="text-accent text-xs uppercase tracking-widest font-bold block mb-2"><FaRegClock className="inline mr-2"/>Timeline</span>
-                    <span className="text-primary font-bold">{selectedProject.caseStudy.duration}</span>
-                 </div>
+                <div>
+                  <span className="text-accent text-xs uppercase tracking-widest font-bold block mb-2"><FaIndustry className="inline mr-2" />Client</span>
+                  <span className="text-primary font-bold">{selectedProject.caseStudy.client}</span>
+                </div>
+                <div>
+                  <span className="text-accent text-xs uppercase tracking-widest font-bold block mb-2"><FaBolt className="inline mr-2" />Scale</span>
+                  <span className="text-primary font-bold">{selectedProject.capacity}</span>
+                </div>
+                <div>
+                  <span className="text-accent text-xs uppercase tracking-widest font-bold block mb-2"><FaMapMarkerAlt className="inline mr-2" />Region</span>
+                  <span className="text-primary font-bold">{selectedProject.location}</span>
+                </div>
+                <div>
+                  <span className="text-accent text-xs uppercase tracking-widest font-bold block mb-2"><FaRegClock className="inline mr-2" />Timeline</span>
+                  <span className="text-primary font-bold">{selectedProject.caseStudy.duration}</span>
+                </div>
               </div>
 
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-12">
@@ -272,11 +273,11 @@ export default function ProjectsPage() {
                   ))}
                 </div>
               </div>
-              
+
               <div className="mt-12 flex justify-center">
-                 <button onClick={() => setSelectedProject(null)} className="px-8 py-3 bg-primary text-white font-bold tracking-widest uppercase text-sm hover:bg-secondary transition-colors">
-                   Close Study
-                 </button>
+                <button onClick={() => setSelectedProject(null)} className="px-8 py-3 bg-primary text-white font-bold tracking-widest uppercase text-sm hover:bg-secondary transition-colors">
+                  Close Study
+                </button>
               </div>
 
             </div>

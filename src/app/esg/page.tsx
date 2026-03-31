@@ -1,4 +1,5 @@
 import { FaChartLine, FaLeaf, FaHandsHelping, FaRecycle } from "react-icons/fa";
+import Link from "next/link";
 
 export default function ESGPage() {
   return (
@@ -46,18 +47,25 @@ export default function ESGPage() {
           ))}
         </div>
 
-        <div className="bg-primary text-white p-14 md:p-24 flex flex-col md:flex-row items-center gap-12">
-          <div className="md:w-1/2">
-            <h2 className="font-heading font-extrabold text-4xl mb-6">Annual ESG Reporting</h2>
-            <p className="text-accent/80 text-lg leading-relaxed mb-8">
-              Download our comprehensive sustainability report for an in-depth analysis of our Scope 1, 2, and 3 emissions, and our strategy for net-zero operations by 2030.
-            </p>
-            <button type="button" className="px-8 py-4 bg-white text-primary font-bold uppercase tracking-widest text-sm hover:bg-secondary hover:text-white transition-colors">
-              Download 2026 Report
-            </button>
-          </div>
-          <div className="md:w-1/2 w-full h-80 bg-white/10 flex items-center justify-center border border-white/20">
-            <span className="text-accent font-heading font-bold tracking-widest uppercase">Report Cover Document</span>
+        <div className="bg-primary text-white overflow-hidden relative group">
+          <div className="flex flex-col lg:flex-row">
+            <div className="lg:w-1/2 p-8 relative z-10 flex flex-col justify-center">
+              <h2 className="font-heading font-extrabold text-3xl sm:text-4xl md:text-5xl mb-6 min-w-0 break-words hyphens-auto">Net Zero Implementation</h2>
+              <p className="text-accent/80 text-base md:text-lg leading-relaxed mb-8 pr-4">
+                We don't just build energy assets; we architect complete decarbonization pathways. Our engineering teams integrate lifecycle carbon accounting directly into your customized utility-scale deployment strategy.
+              </p>
+              <Link href="/contact" className="w-fit px-6 sm:px-8 py-3 sm:py-4 bg-white text-primary font-bold uppercase tracking-widest text-xs sm:text-sm hover:bg-secondary hover:text-white transition-colors whitespace-nowrap text-center">
+                Partner With Us
+              </Link>
+            </div>
+            <div className="lg:w-1/2 min-h-[400px] lg:min-h-full relative overflow-hidden">
+              <div
+                className="absolute inset-0 bg-cover bg-center transition-transform duration-[10s] group-hover:scale-110"
+                style={{ backgroundImage: "url('https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?q=80&w=1200&auto=format&fit=crop')" }}
+              >
+                <div className="absolute inset-0 bg-primary/40 lg:bg-gradient-to-r lg:from-primary lg:to-transparent"></div>
+              </div>
+            </div>
           </div>
         </div>
       </div>

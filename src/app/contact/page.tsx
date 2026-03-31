@@ -27,7 +27,7 @@ export default function ContactPage() {
                   <input type="text" className="w-full bg-white border border-accent/30 p-4 text-body focus:outline-none focus:border-secondary transition-colors" placeholder="Doe" />
                 </div>
               </div>
-              
+
               <div>
                 <label className="block text-xs uppercase tracking-widest text-primary font-bold mb-2">Organization</label>
                 <input type="text" className="w-full bg-white border border-accent/30 p-4 text-body focus:outline-none focus:border-secondary transition-colors" placeholder="Company / Institution" />
@@ -42,7 +42,7 @@ export default function ContactPage() {
                 <label className="block text-xs uppercase tracking-widest text-primary font-bold mb-2">Project Details</label>
                 <textarea rows={5} className="w-full bg-white border border-accent/30 p-4 text-body focus:outline-none focus:border-secondary transition-colors resize-none" placeholder="Provide capacity, location, and timeline details..." />
               </div>
-              
+
               <button type="button" className="w-full py-5 bg-primary text-white font-bold tracking-widest uppercase text-sm hover:bg-secondary transition-colors mt-4">
                 Submit Request
               </button>
@@ -56,7 +56,7 @@ export default function ContactPage() {
               </h3>
               <p className="text-body leading-relaxed mb-6 font-medium">
                 100 Innovation Way, Sustainable District<br />
-                Madrid, Spain 28001
+                Dinant, Belgium 28001
               </p>
               <div className="space-y-4">
                 <a href="#" className="flex items-center gap-3 text-primary font-bold hover:text-secondary transition-colors tracking-wide">
