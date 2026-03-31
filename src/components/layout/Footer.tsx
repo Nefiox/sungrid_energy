@@ -19,7 +19,7 @@ export default function Footer() {
               <a href="#" aria-label="YouTube" className="text-accent hover:text-white transition-colors text-xl"><FaYoutube /></a>
             </div>
           </div>
-          
+
           <div>
             <h4 className="font-heading font-bold text-lg mb-6 tracking-wide">Solutions</h4>
             <ul className="space-y-4">
@@ -29,7 +29,7 @@ export default function Footer() {
               <li><Link href="/services#epc" className="text-accent hover:text-white text-sm transition-colors">EPC & O&M</Link></li>
             </ul>
           </div>
-          
+
           <div>
             <h4 className="font-heading font-bold text-lg mb-6 tracking-wide">Company</h4>
             <ul className="space-y-4">
@@ -45,14 +45,14 @@ export default function Footer() {
             <address className="text-accent text-sm not-italic leading-relaxed mb-4">
               100 Innovation Way<br />
               Sustainable District<br />
-              Madrid, Spain 28001
+              Dinant, Belgium 28001
             </address>
             <p className="text-accent text-sm">
               <a href="mailto:contact@sungrid.com" className="hover:text-white transition-colors">contact@sungrid.com</a>
             </p>
           </div>
         </div>
-        
+
         <div className="border-t border-accent/20 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
           <p className="text-accent/60 text-xs">
             © {new Date().getFullYear()} SunGrid Energy Corp. All rights reserved.

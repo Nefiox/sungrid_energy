@@ -73,20 +73,20 @@ export default function ServicesPage() {
               id={service.id}
               className="service-block bg-surface border border-accent/20 p-10 md:p-16 flex flex-col lg:flex-row gap-12 group hover:border-secondary transition-colors duration-500"
             >
-              <div className="lg:w-1/3 flex flex-col items-start">
+              <div className="lg:w-1/3 flex flex-col items-center lg:items-start mb-10 lg:mb-0 text-center lg:text-left">
                 <div className="w-16 h-16 bg-white flex items-center justify-center border border-accent/20 mb-8 group-hover:bg-secondary group-hover:border-secondary transition-colors duration-500">
                   <service.icon className="text-2xl text-primary group-hover:text-white transition-colors" />
                 </div>
                 <h2 className="font-heading font-bold text-2xl md:text-3xl text-primary tracking-tight">{service.title}</h2>
               </div>
 
-              <div className="lg:w-2/3 flex flex-col justify-center">
+              <div className="lg:w-2/3 flex flex-col justify-center text-center lg:text-left">
                 <p className="text-body text-lg leading-relaxed mb-10">
                   {service.desc}
                 </p>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {service.capabilities.map((cap, i) => (
-                    <div key={i} className="flex items-center gap-3">
+                    <div key={i} className="flex items-center justify-center lg:justify-start gap-3">
                       <div className="w-1.5 h-1.5 bg-secondary rounded-full"></div>
                       <span className="text-primary font-medium">{cap}</span>
                     </div>

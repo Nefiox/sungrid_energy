@@ -1,4 +1,4 @@
-import { FaChartLine, FaLeaf, FaHandsHelping } from "react-icons/fa";
+import { FaChartLine, FaLeaf, FaHandsHelping, FaRecycle } from "react-icons/fa";
 
 export default function ESGPage() {
   return (
@@ -29,10 +29,15 @@ export default function ESGPage() {
               icon: FaChartLine,
               title: "Corporate Ethics",
               desc: "Radical transparency. All our operations conform to ISO 37001 anti-bribery standards, and we publish audited ESG reports annually.",
+            },
+            {
+              icon: FaRecycle,
+              title: "Circular Economy",
+              desc: "End-of-life solar panel recycling and wind turbine blade repurposing programs. We guarantee 95% material recovery across all decommissioned energy assets.",
             }
           ].map((item, i) => (
-            <div key={i} className="bg-surface border border-accent/20 p-8 md:p-10 lg:p-14 group hover:border-secondary transition-colors duration-500 text-center md:text-left">
-              <div className="w-16 h-16 bg-white flex items-center justify-center border border-accent/20 mb-8 group-hover:bg-secondary transition-colors duration-500 mx-auto md:mx-0">
+            <div key={i} className="bg-surface border border-accent/20 p-8 md:p-10 lg:p-14 group hover:border-secondary transition-colors duration-500 text-center lg:text-left">
+              <div className="w-16 h-16 bg-white flex items-center justify-center border border-accent/20 mb-8 group-hover:bg-secondary transition-colors duration-500 mx-auto lg:mx-0">
                 <item.icon className="text-2xl text-primary group-hover:text-white transition-colors" />
               </div>
               <h3 className="font-heading font-bold text-2xl text-primary mb-4 tracking-tight break-words hyphens-auto">{item.title}</h3>
