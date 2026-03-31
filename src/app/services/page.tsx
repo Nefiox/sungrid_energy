@@ -4,31 +4,7 @@ import { useRef } from "react";
 import { gsap } from "@/lib/gsap";
 import { useGSAP } from "@gsap/react";
 import Link from "next/link";
-import { FaHardHat, FaTools, FaChartLine } from "react-icons/fa";
-
-const specializedServices = [
-  {
-    id: "epc",
-    icon: FaHardHat,
-    title: "EPC (Engineering, Procurement, Construction)",
-    desc: "Turnkey delivery of utility-scale renewable energy assets. From initial geophysical surveys to final grid synchronization. We manage supply chain volatility and regulatory compliance natively.",
-    capabilities: ["Front-End Engineering Design (FEED)", "Global Procurement", "High-Voltage Infrastructure", "Turnkey Construction Management"]
-  },
-  {
-    id: "oandm",
-    icon: FaTools,
-    title: "Operations & Maintenance (O&M)",
-    desc: "Maximizing asset yield and extending lifespan through predictive maintenance and real-time SCADA monitoring. Our O&M teams ensure your plant performs above guaranteed capacity factors.",
-    capabilities: ["Predictive Maintenance Analytics", "Asset Optimization", "Drone & Thermography Inspections", "24/7 Remote Monitoring Center"]
-  },
-  {
-    id: "consulting",
-    icon: FaChartLine,
-    title: "Strategic Consulting",
-    desc: "Guiding institutional investors and government bodies through the complexities of energy transition. We provide technical due diligence, yield assessments, and LCOE optimization strategies.",
-    capabilities: ["Technical Due Diligence", "LCOE Optimization", "Regulatory & Permitting Strategy", "Independent Engineering (IE)"]
-  }
-];
+import { specializedServices } from "@/config/data";
 
 export default function ServicesPage() {
   const compRef = useRef<HTMLDivElement>(null);
@@ -75,7 +51,7 @@ export default function ServicesPage() {
             >
               <div className="lg:w-1/3 flex flex-col items-center lg:items-start mb-10 lg:mb-0 text-center lg:text-left">
                 <div className="w-16 h-16 bg-white flex items-center justify-center border border-accent/20 mb-8 group-hover:bg-secondary group-hover:border-secondary transition-colors duration-500">
-                  <service.icon className="text-2xl text-primary group-hover:text-white transition-colors" />
+                  <service.icon className="text-2xl text-primary group-hover:text-white transition-colors" aria-hidden="true" />
                 </div>
                 <h2 className="font-heading font-bold text-2xl md:text-3xl text-primary tracking-tight">{service.title}</h2>
               </div>

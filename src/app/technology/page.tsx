@@ -3,30 +3,8 @@
 import { useRef } from "react";
 import { gsap } from "@/lib/gsap";
 import { useGSAP } from "@gsap/react";
-import { FaLaptopCode, FaServer, FaRobot, FaProjectDiagram } from "react-icons/fa";
-
-const technologies = [
-  {
-    icon: FaLaptopCode,
-    title: "Digital Twin Infrastructure",
-    desc: "We build high-fidelity digital replicas of all our utility-scale assets. This allows for risk-free simulation, precision engineering during the EPC phase, and life-cycle forecasting before breaking ground."
-  },
-  {
-    icon: FaServer,
-    title: "Advanced SCADA & Telemetry",
-    desc: "Proprietary data aggregation systems that process millions of data points per second. Our control rooms monitor irradiance, wind shear, and grid frequency in real-time, allowing micro-second yield optimization."
-  },
-  {
-    icon: FaRobot,
-    title: "Predictive AI Maintenance",
-    desc: "Machine learning algorithms analyze historic wear patterns of tracker motors, turbine gearboxes, and BESS inverters to predict failures weeks before they happen. Minimizing downtime to zero."
-  },
-  {
-    icon: FaProjectDiagram,
-    title: "Grid Dispatch Algorithms",
-    desc: "Our automated market-bidding and dispatch algorithms calculate the optimal times to charge, hold, or discharge Battery Energy Storage Systems (BESS) based on spot prices and grid demand curves."
-  }
-];
+import Image from "next/image";
+import { technologies } from "@/config/data";
 
 export default function TechnologyPage() {
   const compRef = useRef<HTMLDivElement>(null);
@@ -83,7 +61,7 @@ export default function TechnologyPage() {
           {technologies.map((tech, i) => (
             <div key={i} className="tech-card bg-surface border border-accent/20 p-8 md:p-10 lg:p-14 group hover:border-secondary transition-colors duration-500 text-center lg:text-left">
               <div className="w-16 h-16 bg-white flex items-center justify-center border border-accent/20 mb-8 mx-auto lg:mx-0 group-hover:bg-secondary transition-colors duration-500">
-                <tech.icon className="text-2xl text-primary group-hover:text-white transition-colors" />
+                <tech.icon className="text-2xl text-primary group-hover:text-white transition-colors" aria-hidden="true" />
               </div>
               <h3 className="font-heading font-bold text-2xl text-primary mb-4 tracking-tight break-words hyphens-auto">
                 {tech.title}
@@ -114,11 +92,15 @@ export default function TechnologyPage() {
               </ul>
             </div>
             <div className="lg:w-1/2 min-h-[400px] lg:min-h-full relative overflow-hidden">
-              <div
-                className="absolute inset-0 bg-cover bg-center transition-transform duration-[10s] group-hover:scale-110"
-                style={{ backgroundImage: "url('https://images.unsplash.com/photo-1579820010410-c10411aaaa88?q=80&w=1200&auto=format&fit=crop')" }}
-              >
-                <div className="absolute inset-0 bg-primary/40 lg:bg-gradient-to-r lg:from-primary lg:to-transparent"></div>
+              <div className="absolute inset-0 transition-transform duration-[10s] group-hover:scale-110">
+                <Image 
+                  src="https://images.unsplash.com/photo-1579820010410-c10411aaaa88?q=80&w=1200&auto=format&fit=crop"
+                  alt="Aerial drone inspecting solar farm"
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                />
+                <div className="absolute inset-0 bg-primary/40 lg:bg-gradient-to-r lg:from-primary lg:to-transparent z-10"></div>
               </div>
             </div>
           </div>

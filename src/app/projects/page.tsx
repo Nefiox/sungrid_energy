@@ -5,105 +5,8 @@ import { gsap } from "@/lib/gsap";
 import { useGSAP } from "@gsap/react";
 import { FaMapMarkerAlt, FaBolt, FaLeaf, FaTimes, FaCheckCircle, FaIndustry, FaRegClock } from "react-icons/fa";
 
-type Project = {
-  id: string;
-  title: string;
-  category: string;
-  capacity: string;
-  location: string;
-  co2: string;
-  img: string;
-  caseStudy: {
-    client: string;
-    duration: string;
-    challenge: string;
-    solution: string;
-    outcomes: string[];
-  }
-};
-
-const projects: Project[] = [
-  {
-    id: "horizon-solar",
-    title: "Horizon 1 Solar Park",
-    category: "solar",
-    capacity: "450 MW",
-    location: "Atacama Desert, Chile",
-    co2: "300k Tons/Yr",
-    img: "https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?q=80&w=800&auto=format&fit=crop",
-    caseStudy: {
-      client: "Nordic Metals Consortium",
-      duration: "18 Months",
-      challenge: "Deploying a massive asset in one of the most arid environments on Earth. Extreme temperatures and heavy dust accumulation threatened string efficiency and inverter lifespan.",
-      solution: "Engineered single-axis tracking systems integrated with autonomous dry-cleaning roaming robots. Deployed ruggedized central inverters in climate-controlled substations.",
-      outcomes: [
-        "Achieved a record 35.2% capacity factor in Year 1.",
-        "Zero water footprint for O&M cleaning operations.",
-        "Powers 100% of nearby copper extraction operations.",
-      ]
-    }
-  },
-  {
-    id: "north-sea-wind",
-    title: "Vanguard Offshore Phase II",
-    category: "wind",
-    capacity: "1.2 GW",
-    location: "North Sea, UK",
-    co2: "800k Tons/Yr",
-    img: "https://images.unsplash.com/photo-1466611653911-95081537e5b7?q=80&w=800&auto=format&fit=crop",
-    caseStudy: {
-      client: "UK National Grid & IPP Partners",
-      duration: "36 Months",
-      challenge: "Deep-water installation requiring massive monopile foundations in highly turbulent marine conditions, complicated by strict offshore ecological regulatory windows.",
-      solution: "Utilized next-generation dynamically positioned heavy-lift vessels. Implemented bubble curtain technology during piling to mitigate acoustic impact on marine mammals.",
-      outcomes: [
-        "120 ultra-large turbines installed ahead of schedule.",
-        "Levelized Cost of Energy (LCOE) reduced by 14% vs Phase I.",
-        "Supplying baseload power to 1.5 million coastal homes.",
-      ]
-    }
-  },
-  {
-    id: "desert-storage",
-    title: "BESS Apex Alpha",
-    category: "bess",
-    capacity: "850 MWh",
-    location: "Nevada, USA",
-    co2: "Peak Load Shaving",
-    img: "https://images.unsplash.com/photo-1558054665-fbe00cd7d920?q=80&w=800&auto=format&fit=crop",
-    caseStudy: {
-      client: "Western Independent System Operator",
-      duration: "12 Months",
-      challenge: "Severe grid congestion and \"duck curve\" issues causing systemic risk of rolling blackouts during extreme summer heatwaves. Needed ultra-fast frequency response.",
-      solution: "Deployed a decentralized lithium-iron-phosphate (LFP) matrix with high C-rate discharging. Integrated our proprietary SCADA for automated sub-second market bidding.",
-      outcomes: [
-        "Prevents 45+ critical grid frequency deviations annually.",
-        "Achieves 98% round-trip efficiency.",
-        "Stores excess mid-day solar for 6pm-9pm peak discharge.",
-      ]
-    }
-  },
-  {
-    id: "alpine-hydro",
-    title: "Iberian Solar Nexus",
-    category: "solar",
-    capacity: "220 MW",
-    location: "Andalusia, Spain",
-    co2: "150k Tons/Yr",
-    img: "https://images.unsplash.com/photo-1592833159155-c62df1b65634?q=80&w=800&auto=format&fit=crop",
-    caseStudy: {
-      client: "European Infrastructure Fund III",
-      duration: "14 Months",
-      challenge: "Agrivoltaic integration. The facility had to co-exist with a large-scale traditional olive plantation, requiring specialized spacing, height clearances, and modified albedos.",
-      solution: "Designed custom elevated mounting structures spaced for heavy agricultural machinery. Used bifacial modules to benefit from the sun reflection off the dry agricultural soil.",
-      outcomes: [
-        "Crop yields maintained at 95% of historical averages.",
-        "Micro-climate created by panel shading reduced soil evaporation.",
-        "Generated an IRR of 11.4% for institutional investors.",
-      ]
-    }
-  }
-];
+import Image from "next/image";
+import { projects, type Project } from "@/config/data";
 
 export default function ProjectsPage() {
   const [filter, setFilter] = useState("all");
@@ -156,35 +59,40 @@ export default function ProjectsPage() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {filteredProjects.map((project) => (
             <div key={project.id} className="group bg-white border border-accent/20 overflow-hidden hover:border-secondary transition-all duration-300 flex flex-col h-full">
-              <div
-                className="w-full h-72 shrink-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
-                style={{ backgroundImage: `url('${project.img}')` }}
-              >
+              <div className="w-full h-72 shrink-0 relative transition-transform duration-700 group-hover:scale-105">
+                <Image 
+                  src={project.img} 
+                  alt={`Photograph of ${project.title}`} 
+                  fill 
+                  className="object-cover"
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                />
               </div>
               <div className="p-8 relative z-10 bg-white flex flex-col flex-grow">
-                <div className="flex flex-col sm:flex-row justify-between items-start mb-6 gap-4">
-                  <h3 className="font-heading font-bold text-2xl text-primary">{project.title}</h3>
+                
+                <div className="flex flex-col sm:flex-row justify-between items-start mb-8 gap-4 min-h-[4rem] sm:min-h-[5rem] lg:min-h-[4rem]">
+                  <h3 className="font-heading font-bold text-2xl text-primary line-clamp-2">{project.title}</h3>
                   <span className="px-3 py-1 bg-surface text-secondary text-xs font-bold tracking-widest uppercase border border-accent/20 shrink-0">
                     {project.category}
                   </span>
                 </div>
 
-                <div className="mt-auto w-full">
-                  <div className="grid grid-cols-2 gap-4 mb-8">
-                    <div className="flex flex-col gap-1">
-                      <span className="text-accent text-xs uppercase tracking-widest font-semibold flex items-center gap-1"><FaBolt /> Capacity</span>
-                      <span className="text-primary font-bold text-lg">{project.capacity}</span>
-                    </div>
-                    <div className="flex flex-col gap-1">
-                      <span className="text-accent text-xs uppercase tracking-widest font-semibold flex items-center gap-1"><FaLeaf /> Impact</span>
-                      <span className="text-primary font-bold text-lg">{project.co2}</span>
-                    </div>
-                    <div className="flex flex-col gap-1 col-span-2 mt-2">
-                      <span className="text-accent text-xs uppercase tracking-widest font-semibold flex items-center gap-1"><FaMapMarkerAlt /> Location</span>
-                      <span className="text-body font-medium">{project.location}</span>
-                    </div>
+                <div className="grid grid-cols-2 gap-4 mb-8 flex-grow">
+                  <div className="flex flex-col gap-1">
+                    <span className="text-accent text-xs uppercase tracking-widest font-semibold flex items-center gap-1"><FaBolt /> Capacity</span>
+                    <span className="text-primary font-bold text-lg leading-tight min-h-[2.5rem] md:min-h-[3.5rem]">{project.capacity}</span>
                   </div>
+                  <div className="flex flex-col gap-1">
+                    <span className="text-accent text-xs uppercase tracking-widest font-semibold flex items-center gap-1"><FaLeaf /> Impact</span>
+                    <span className="text-primary font-bold text-lg leading-tight min-h-[2.5rem] md:min-h-[3.5rem]">{project.co2}</span>
+                  </div>
+                  <div className="flex flex-col gap-1 col-span-2 mt-auto">
+                    <span className="text-accent text-xs uppercase tracking-widest font-semibold flex items-center gap-1"><FaMapMarkerAlt /> Location</span>
+                    <span className="text-body font-medium">{project.location}</span>
+                  </div>
+                </div>
 
+                <div className="mt-8">
                   <button
                     onClick={() => setSelectedProject(project)}
                     className="hover:cursor-pointer text-primary text-sm font-bold tracking-widest uppercase group-hover:text-secondary transition-colors underline-offset-4 hover:underline self-start"
@@ -216,10 +124,14 @@ export default function ProjectsPage() {
             </button>
 
             {/* Modal Header Cover */}
-            <div
-              className="w-full h-64 md:h-80 bg-cover bg-center relative"
-              style={{ backgroundImage: `url('${selectedProject.img}')` }}
-            >
+            <div className="w-full h-64 md:h-80 relative">
+              <Image 
+                src={selectedProject.img} 
+                alt={`Header cover for ${selectedProject.title}`} 
+                fill 
+                className="object-cover" 
+                priority
+              />
               <div className="absolute inset-0 bg-gradient-to-t from-primary/90 to-transparent"></div>
               <div className="absolute bottom-0 left-0 p-8 md:p-12 w-full text-white">
                 <span className="px-3 py-1 bg-secondary/80 text-white text-xs font-bold tracking-widest uppercase border border-white/20 mb-4 inline-block">

@@ -5,6 +5,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { FaBars, FaTimes } from "react-icons/fa";
 
+import { siteConfig } from "@/config/siteConfig";
+
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -17,13 +19,6 @@ export default function Navbar() {
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
-
-  const navLinks = [
-    { name: "Services", href: "/services" },
-    { name: "Projects", href: "/projects" },
-    { name: "Sustainability", href: "/esg" },
-    { name: "Technology", href: "/technology" },
-  ];
 
   return (
     <nav
@@ -42,11 +37,12 @@ export default function Navbar() {
         </Link>
 
         {/* Desktop Menu */}
-        <div className="hidden lg:flex gap-4 lg:gap-8 items-center">
-          {navLinks.map((link) => (
+        <div className="hidden lg:flex gap-4 lg:gap-8 items-center" role="navigation" aria-label="Main desktop navigation">
+          {siteConfig.navMain.map((link) => (
             <Link
               key={link.name}
               href={link.href}
+              aria-current={pathname === link.href ? "page" : undefined}
               className={`text-sm tracking-wide font-medium transition-colors hover:text-secondary ${
                 pathname === link.href ? "text-secondary" : "text-body"
               }`}
@@ -64,22 +60,32 @@ export default function Navbar() {
 
         {/* Mobile Menu Toggle */}
         <button
-          aria-label="Toggle menu"
+          aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
+          aria-expanded={isMobileMenuOpen}
+          aria-controls="mobile-menu"
           className="lg:hidden text-primary text-2xl"
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
         >
-          {isMobileMenuOpen ? <FaTimes /> : <FaBars />}
+          {isMobileMenuOpen ? <FaTimes aria-hidden="true" /> : <FaBars aria-hidden="true" />}
         </button>
       </div>
 
       {/* Mobile Menu */}
       {isMobileMenuOpen && (
-        <div className="absolute top-full left-0 w-full bg-white shadow-xl py-6 px-6 lg:hidden flex flex-col gap-6 border-t border-accent/10 max-h-[85vh] overflow-y-auto">
-          {navLinks.map((link) => (
+        <div 
+          id="mobile-menu"
+          className="absolute top-full left-0 w-full bg-white shadow-xl py-6 px-6 lg:hidden flex flex-col gap-6 border-t border-accent/10 max-h-[85vh] overflow-y-auto"
+          role="navigation"
+          aria-label="Mobile navigation"
+        >
+          {siteConfig.navMain.map((link) => (
             <Link
               key={link.name}
               href={link.href}
-              className="text-lg font-medium text-primary hover:text-secondary transition-colors"
+              aria-current={pathname === link.href ? "page" : undefined}
+              className={`text-lg font-medium transition-colors ${
+                pathname === link.href ? "text-secondary" : "text-primary hover:text-secondary"
+              }`}
               onClick={() => setIsMobileMenuOpen(false)}
             >
               {link.name}

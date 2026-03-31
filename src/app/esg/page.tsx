@@ -1,5 +1,6 @@
-import { FaChartLine, FaLeaf, FaHandsHelping, FaRecycle } from "react-icons/fa";
 import Link from "next/link";
+import Image from "next/image";
+import { esgPillars } from "@/config/data";
 
 export default function ESGPage() {
   return (
@@ -15,31 +16,10 @@ export default function ESGPage() {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-32">
-          {[
-            {
-              icon: FaLeaf,
-              title: "Environmental Impact",
-              desc: "Deploying GW-scale assets strictly aligned with the Paris Agreement. Biodiversity preservation plans are embedded into every EPC contract from day zero.",
-            },
-            {
-              icon: FaHandsHelping,
-              title: "Social Governance",
-              desc: "Prioritizing local job creation, fair labor standards across the global supply chain, and community wealth building in project host regions.",
-            },
-            {
-              icon: FaChartLine,
-              title: "Corporate Ethics",
-              desc: "Radical transparency. All our operations conform to ISO 37001 anti-bribery standards, and we publish audited ESG reports annually.",
-            },
-            {
-              icon: FaRecycle,
-              title: "Circular Economy",
-              desc: "End-of-life solar panel recycling and wind turbine blade repurposing programs. We guarantee 95% material recovery across all decommissioned energy assets.",
-            }
-          ].map((item, i) => (
+          {esgPillars.map((item, i) => (
             <div key={i} className="bg-surface border border-accent/20 p-8 md:p-10 lg:p-14 group hover:border-secondary transition-colors duration-500 text-center lg:text-left">
               <div className="w-16 h-16 bg-white flex items-center justify-center border border-accent/20 mb-8 group-hover:bg-secondary transition-colors duration-500 mx-auto lg:mx-0">
-                <item.icon className="text-2xl text-primary group-hover:text-white transition-colors" />
+                <item.icon className="text-2xl text-primary group-hover:text-white transition-colors" aria-hidden="true" />
               </div>
               <h3 className="font-heading font-bold text-2xl text-primary mb-4 tracking-tight break-words hyphens-auto">{item.title}</h3>
               <p className="text-body leading-relaxed text-lg">{item.desc}</p>
@@ -59,11 +39,15 @@ export default function ESGPage() {
               </Link>
             </div>
             <div className="lg:w-1/2 min-h-[400px] lg:min-h-full relative overflow-hidden">
-              <div
-                className="absolute inset-0 bg-cover bg-center transition-transform duration-[10s] group-hover:scale-110"
-                style={{ backgroundImage: "url('https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?q=80&w=1200&auto=format&fit=crop')" }}
-              >
-                <div className="absolute inset-0 bg-primary/40 lg:bg-gradient-to-r lg:from-primary lg:to-transparent"></div>
+              <div className="absolute inset-0 transition-transform duration-[10s] group-hover:scale-110">
+                <Image 
+                  src="https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?q=80&w=1200&auto=format&fit=crop"
+                  alt="Net Zero engineering facility"
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                />
+                <div className="absolute inset-0 bg-primary/40 lg:bg-gradient-to-r lg:from-primary lg:to-transparent z-10"></div>
               </div>
             </div>
           </div>
