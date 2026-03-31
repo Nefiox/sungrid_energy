@@ -69,7 +69,7 @@ export default function TechnologyPage() {
       <div className="max-w-7xl mx-auto px-6 md:px-12">
 
         {/* Header */}
-        <div className="tech-header mb-20 text-center max-w-4xl mx-auto">
+        <div className="tech-header mb-20 max-w-3xl">
           <h1 className="font-heading font-extrabold text-4xl sm:text-5xl md:text-7xl text-primary tracking-tighter mb-6">
             Driven by <span className="text-secondary">Data.</span>
           </h1>

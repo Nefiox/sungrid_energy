@@ -54,9 +54,11 @@ export default function Footer() {
         </div>
 
         <div className="border-t border-accent/20 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-accent/60 text-xs">
-            © {new Date().getFullYear()} SunGrid Energy Corp. All rights reserved.
-          </p>
+          <div className="text-accent/60 text-xs text-center md:text-left flex flex-col md:flex-row items-center gap-2">
+            <span>© {new Date().getFullYear()} SunGrid Energy Corp. All rights reserved.</span>
+            <span className="hidden md:block">|</span>
+            <span>Designed by <a href="https://TuIdeaOnline.com" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors font-medium">TuIdeaOnline.com</a></span>
+          </div>
           <div className="flex gap-6">
             <Link href="/privacy" className="text-accent/60 hover:text-white text-xs transition-colors">Privacy Policy</Link>
             <Link href="/terms" className="text-accent/60 hover:text-white text-xs transition-colors">Terms of Service</Link>

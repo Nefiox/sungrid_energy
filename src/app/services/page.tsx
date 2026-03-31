@@ -80,13 +80,13 @@ export default function ServicesPage() {
                 <h2 className="font-heading font-bold text-2xl md:text-3xl text-primary tracking-tight">{service.title}</h2>
               </div>
 
-              <div className="lg:w-2/3 flex flex-col justify-center text-center lg:text-left">
+              <div className="lg:w-2/3 flex flex-col justify-center text-left">
                 <p className="text-body text-lg leading-relaxed mb-10">
                   {service.desc}
                 </p>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {service.capabilities.map((cap, i) => (
-                    <div key={i} className="flex items-center justify-center lg:justify-start gap-3">
+                    <div key={i} className="flex items-center justify-start gap-3">
                       <div className="w-1.5 h-1.5 bg-secondary rounded-full"></div>
                       <span className="text-primary font-medium">{cap}</span>
                     </div>

@@ -60,11 +60,7 @@ export default function Hero() {
         </p>
 
         <div className="hero-cta flex flex-col sm:flex-row gap-5 w-full sm:w-auto">
-          <Link href="/projects" className="group flex items-center justify-center gap-4 px-10 py-5 bg-primary text-white text-sm tracking-widest font-bold uppercase hover:bg-secondary transition-all duration-300 w-full sm:w-auto">
-            View Portfolio
-            <FaArrowRight className="text-sm group-hover:translate-x-1 transition-transform" />
-          </Link>
-          <Link href="/services" className="flex items-center justify-center px-10 py-5 border border-primary/20 text-primary bg-white/50 backdrop-blur-sm text-sm tracking-widest font-bold uppercase hover:bg-white hover:border-primary transition-all duration-300 w-full sm:w-auto">
+          <Link href="/services" className="group flex items-center justify-center gap-4 px-10 py-5 bg-primary text-white text-sm tracking-widest font-bold uppercase hover:bg-secondary transition-all duration-300 w-full sm:w-auto">
             Our Expertise
           </Link>
         </div>

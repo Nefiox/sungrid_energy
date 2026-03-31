@@ -47,7 +47,7 @@ export default function CoreSectors() {
   return (
     <section ref={compRef} className="bg-background py-20 lg:py-32">
       <div className="max-w-7xl mx-auto px-6 md:px-12">
-        <div className="mb-12 lg:mb-20 grid grid-cols-1 lg:grid-cols-2 gap-8 items-end">
+        <div className="mb-12 lg:mb-20 grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
           <div>
             <h2 className="font-heading font-extrabold text-3xl sm:text-4xl md:text-5xl text-primary tracking-tight mb-6">
               Engineering <span className="text-secondary">Excellence</span> across core verticals.
@@ -60,19 +60,19 @@ export default function CoreSectors() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {sectors.map((sector, i) => (
             <div key={i} className="sector-card group bg-surface border border-accent/20 p-10 hover:border-secondary transition-colors duration-500 relative overflow-hidden flex flex-col h-full">
               <div className="absolute top-0 left-0 w-full h-1 bg-secondary scale-x-0 origin-left group-hover:scale-x-100 transition-transform duration-500 ease-out"></div>
-              
+
               <sector.icon className="text-4xl text-secondary mb-8" />
-              
+
               <h3 className="font-heading font-bold text-2xl text-primary mb-4">{sector.title}</h3>
-              
+
               <p className="text-body leading-relaxed mb-12 flex-grow">
                 {sector.desc}
               </p>
-              
+
               <Link href={sector.href} className="flex items-center gap-2 text-xs font-bold tracking-widest text-primary uppercase group-hover:text-secondary transition-colors mt-auto">
                 Explore <FaArrowRight />
               </Link>
